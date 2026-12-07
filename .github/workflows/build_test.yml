@@ -1,15 +1,6 @@
-#common envs
 # All build_test jobs authenticate via keypair (JWT) using an unencrypted
 # private key. Only the Jenkins authentication-tests pipeline still exercises
 # non-keypair auth methods because that's the entire point of those tests.
-env:
-  SNOWFLAKE_TEST_USER: ${{ secrets.SNOWFLAKE_TEST_USER_KEYPAIR }}
-  SNOWFLAKE_TEST_PRIVATE_KEY: ${{ secrets.SNOWFLAKE_TEST_PRIVATE_KEY }}
-  SNOWFLAKE_TEST_ACCOUNT: ${{ secrets.SNOWFLAKE_TEST_ACCOUNT }}
-  SNOWFLAKE_TEST_WAREHOUSE: ${{ secrets.SNOWFLAKE_TEST_WAREHOUSE }}
-  SNOWFLAKE_TEST_DATABASE: ${{ secrets.SNOWFLAKE_TEST_DATABASE }}
-  SNOWFLAKE_TEST_SCHEMA: ${{ secrets.SNOWFLAKE_TEST_SCHEMA }}
-  SNOWFLAKE_TEST_ROLE: ${{ secrets.SNOWFLAKE_TEST_ROLE }}
 
 name: build_test
 
@@ -72,12 +63,20 @@ jobs:
         php-version: ['8.4.16', '8.5.5']
     # The type of runner that the job will run on
     runs-on: windows-2022
+    environment: snowflake-test
     env:
       ARCH: x64
       TARGET: Release
       VS: VS17
       PHP: ${{ matrix.php-version }}
       TEST_PHP_EXECUTABLE: c:\tools\php\php.exe
+      SNOWFLAKE_TEST_USER: ${{ secrets.SNOWFLAKE_TEST_USER_KEYPAIR }}
+      SNOWFLAKE_TEST_PRIVATE_KEY: ${{ secrets.SNOWFLAKE_TEST_PRIVATE_KEY }}
+      SNOWFLAKE_TEST_ACCOUNT: ${{ secrets.SNOWFLAKE_TEST_ACCOUNT }}
+      SNOWFLAKE_TEST_WAREHOUSE: ${{ secrets.SNOWFLAKE_TEST_WAREHOUSE }}
+      SNOWFLAKE_TEST_DATABASE: ${{ secrets.SNOWFLAKE_TEST_DATABASE }}
+      SNOWFLAKE_TEST_SCHEMA: ${{ secrets.SNOWFLAKE_TEST_SCHEMA }}
+      SNOWFLAKE_TEST_ROLE: ${{ secrets.SNOWFLAKE_TEST_ROLE }}
     # Steps represent a sequence of tasks that will be executed as part of the job
     steps:
       - uses: actions/checkout@v7
@@ -106,11 +105,19 @@ jobs:
         os: [ubuntu-latest, ubuntu-22.04-arm]
     # The type of runner that the job will run on
     runs-on: ${{ matrix.os }}
+    environment: snowflake-test
     env:
       PHP_HOME: /usr
       TEST_PHP_EXECUTABLE: /usr/bin/php
       NO_INTERACTION: true
       USE_VALGRIND: 0
+      SNOWFLAKE_TEST_USER: ${{ secrets.SNOWFLAKE_TEST_USER_KEYPAIR }}
+      SNOWFLAKE_TEST_PRIVATE_KEY: ${{ secrets.SNOWFLAKE_TEST_PRIVATE_KEY }}
+      SNOWFLAKE_TEST_ACCOUNT: ${{ secrets.SNOWFLAKE_TEST_ACCOUNT }}
+      SNOWFLAKE_TEST_WAREHOUSE: ${{ secrets.SNOWFLAKE_TEST_WAREHOUSE }}
+      SNOWFLAKE_TEST_DATABASE: ${{ secrets.SNOWFLAKE_TEST_DATABASE }}
+      SNOWFLAKE_TEST_SCHEMA: ${{ secrets.SNOWFLAKE_TEST_SCHEMA }}
+      SNOWFLAKE_TEST_ROLE: ${{ secrets.SNOWFLAKE_TEST_ROLE }}
     steps:
         # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
         - uses: actions/checkout@v7
@@ -134,10 +141,18 @@ jobs:
         php-version: ['8.2', '8.3', '8.4', '8.5']
     # The type of runner that the job will run on
     runs-on: macos-latest
+    environment: snowflake-test
     env: 
       PHP_HOME: /opt/homebrew
       TEST_PHP_EXECUTABLE: /opt/homebrew/bin/php
       NO_INTERACTION: true
+      SNOWFLAKE_TEST_USER: ${{ secrets.SNOWFLAKE_TEST_USER_KEYPAIR }}
+      SNOWFLAKE_TEST_PRIVATE_KEY: ${{ secrets.SNOWFLAKE_TEST_PRIVATE_KEY }}
+      SNOWFLAKE_TEST_ACCOUNT: ${{ secrets.SNOWFLAKE_TEST_ACCOUNT }}
+      SNOWFLAKE_TEST_WAREHOUSE: ${{ secrets.SNOWFLAKE_TEST_WAREHOUSE }}
+      SNOWFLAKE_TEST_DATABASE: ${{ secrets.SNOWFLAKE_TEST_DATABASE }}
+      SNOWFLAKE_TEST_SCHEMA: ${{ secrets.SNOWFLAKE_TEST_SCHEMA }}
+      SNOWFLAKE_TEST_ROLE: ${{ secrets.SNOWFLAKE_TEST_ROLE }}
     steps:
         # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
         - uses: actions/checkout@v7
@@ -163,12 +178,20 @@ jobs:
         php-version: ['8.2', '8.3', '8.4', '8.5']
         os: [ubuntu-latest, ubuntu-22.04-arm]
     runs-on: ${{ matrix.os }}
+    environment: snowflake-test
     env:
       PHP_VERSION: ${{ matrix.php-version }}
       PHP_HOME: /usr
       TEST_PHP_EXECUTABLE: /usr/bin/php
       NO_INTERACTION: true
       USE_VALGRIND: 0
+      SNOWFLAKE_TEST_USER: ${{ secrets.SNOWFLAKE_TEST_USER_KEYPAIR }}
+      SNOWFLAKE_TEST_PRIVATE_KEY: ${{ secrets.SNOWFLAKE_TEST_PRIVATE_KEY }}
+      SNOWFLAKE_TEST_ACCOUNT: ${{ secrets.SNOWFLAKE_TEST_ACCOUNT }}
+      SNOWFLAKE_TEST_WAREHOUSE: ${{ secrets.SNOWFLAKE_TEST_WAREHOUSE }}
+      SNOWFLAKE_TEST_DATABASE: ${{ secrets.SNOWFLAKE_TEST_DATABASE }}
+      SNOWFLAKE_TEST_SCHEMA: ${{ secrets.SNOWFLAKE_TEST_SCHEMA }}
+      SNOWFLAKE_TEST_ROLE: ${{ secrets.SNOWFLAKE_TEST_ROLE }}
     steps:
       - uses: actions/checkout@v7
       - name: Build Driver and Run Tests in Docker
@@ -178,12 +201,20 @@ jobs:
   code-coverage:
     # The type of runner that the job will run on
     runs-on: ubuntu-latest
+    environment: snowflake-test
     env:
       REPORT_COVERAGE: 1
       PHP_HOME: /usr
       TEST_PHP_EXECUTABLE: /usr/bin/php
       NO_INTERACTION: true
       USE_VALGRIND: 0
+      SNOWFLAKE_TEST_USER: ${{ secrets.SNOWFLAKE_TEST_USER_KEYPAIR }}
+      SNOWFLAKE_TEST_PRIVATE_KEY: ${{ secrets.SNOWFLAKE_TEST_PRIVATE_KEY }}
+      SNOWFLAKE_TEST_ACCOUNT: ${{ secrets.SNOWFLAKE_TEST_ACCOUNT }}
+      SNOWFLAKE_TEST_WAREHOUSE: ${{ secrets.SNOWFLAKE_TEST_WAREHOUSE }}
+      SNOWFLAKE_TEST_DATABASE: ${{ secrets.SNOWFLAKE_TEST_DATABASE }}
+      SNOWFLAKE_TEST_SCHEMA: ${{ secrets.SNOWFLAKE_TEST_SCHEMA }}
+      SNOWFLAKE_TEST_ROLE: ${{ secrets.SNOWFLAKE_TEST_ROLE }}
     steps:
         # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
         - uses: actions/checkout@v7
