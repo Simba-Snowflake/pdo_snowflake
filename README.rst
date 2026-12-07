@@ -718,8 +718,9 @@ key for the keypair user. Environment secrets are unavailable to workflows
 triggered by pull requests from forks.
 
 PHP is installed without third-party setup actions: Ubuntu uses the
-``ondrej/php`` PPA, macOS uses Homebrew, and Windows downloads the official
-VS17 x64 thread-safe PHP archives. Coverage uses GCC/gcov and LCOV, not Xdebug.
+``packages.sury.org/php`` repository, macOS uses Homebrew, and Windows
+downloads the official VS17 x64 thread-safe PHP archives. Coverage uses
+GCC/gcov and LCOV, not Xdebug.
 
 In order to run the test scripts, you must have :code:`jq` installed.
 

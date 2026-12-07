@@ -9,7 +9,14 @@ esac
 
 case "$(uname -s)" in
     Linux)
-        sudo add-apt-repository -y ppa:ondrej/php
+        . /etc/os-release
+        keyring="$(mktemp)"
+        curl --fail --silent --show-error --location \
+            https://packages.sury.org/debsuryorg-archive-keyring.deb -o "$keyring"
+        sudo dpkg -i "$keyring"
+        rm -f "$keyring"
+        printf 'Types: deb\nURIs: https://packages.sury.org/php/\nSuites: %s\nComponents: main\nSigned-By: /usr/share/keyrings/debsuryorg-archive-keyring.gpg\n' "$VERSION_CODENAME" \
+            | sudo tee /etc/apt/sources.list.d/sury-php.sources > /dev/null
         sudo apt-get update -qq
         sudo apt-get install -y "php${version}-cli" "php${version}-dev" \
             "php${version}-common" "php${version}-xml" autoconf jq
