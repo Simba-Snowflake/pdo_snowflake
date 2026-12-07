@@ -10,7 +10,7 @@ on:
   push:
     branches: [ master, simba-driverbuildtest-workflow ]
   pull_request:
-    branches: [ master, simba-driverbuildtest-workflow ]
+    branches: [ Simba_Dev, master ]
 
   workflow_dispatch:
 
