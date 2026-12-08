@@ -31,7 +31,7 @@ def build_windows():
     print("arch = " + arch)
     print("target = " + target)
     print("vs = " + vs)
-    print("php = " + php + " (make sure the source version you use here is same as the on in setup-php action)")
+    print("php = " + php + " (must match the installed PHP runtime)")
 
     ropo = os.environ.get('GITHUB_WORKSPACE')
     print("====> building snowflake driver")

@@ -708,6 +708,20 @@ Example usage:
 Running Tests For the PHP PDO Driver on Linux and macOS
 ================================================================================
 
+GitHub Actions ``build_test`` jobs use the ``snowflake-test`` environment.
+Create that environment in this repository and add these environment secrets:
+``SNOWFLAKE_TEST_USER_KEYPAIR``, ``SNOWFLAKE_TEST_PRIVATE_KEY``,
+``SNOWFLAKE_TEST_ACCOUNT``, ``SNOWFLAKE_TEST_WAREHOUSE``,
+``SNOWFLAKE_TEST_DATABASE``, ``SNOWFLAKE_TEST_SCHEMA``, and
+``SNOWFLAKE_TEST_ROLE``. The private key must be an unencrypted PKCS#8 PEM
+key for the keypair user. Environment secrets are unavailable to workflows
+triggered by pull requests from forks.
+
+PHP is installed without third-party setup actions: Ubuntu uses the
+``packages.sury.org/php`` repository, macOS uses Homebrew, and Windows
+downloads the official VS17 x64 thread-safe PHP archives. Coverage uses
+GCC/gcov and LCOV, not Xdebug.
+
 In order to run the test scripts, you must have :code:`jq` installed.
 
 Prepare Tests
